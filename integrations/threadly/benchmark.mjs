@@ -66,12 +66,14 @@ async function measure(client, n) {
       sampledPeakRssMiB: peakRss / 1048576, rssStartMiB: rssStart / 1048576 };
   } finally { clearInterval(timer); histogram.disable(); }
 }
+const manifest = JSON.parse(await readFile(new URL('./package.json', import.meta.url), 'utf8'));
+const threadlyVersion = manifest.dependencies['@threadlyjs/core'];
 const data = { environment: { node: process.version, platform: platform(), release: release(), cpu: cpus()[0].model,
   logicalAvailable: availableParallelism(), memoryGiB: totalmem()/1073741824 },
-  versions: { jimp: '2.3.0', nativeWorker: '2.3.0', threadly: '0.1.0', piscina: '5.4.0' },
+  versions: { jimp: '2.3.0', nativeWorker: '2.3.0', threadly: threadlyVersion, piscina: '5.4.0' },
   fixture: { path: fixturePath, width, height, inputBytes: input.byteLength, outputSha256: expected, edits: taskFor(input).edits },
   rounds, results: [], failures: [] };
-const save = () => writeFile(new URL(process.env.RESULTS || './results.json', import.meta.url), JSON.stringify(data, null, 2) + '\n');
+const save = () => writeFile(new URL(process.env.RESULTS || `./results-${threadlyVersion}.json`, import.meta.url), JSON.stringify(data, null, 2) + '\n');
 const variants = [['main', 1], ['jimp',4], ['piscina',4], ...workerCounts.map(size => ['threadly',size])];
 if (process.env.ORDER === 'reverse') variants.reverse();
 for (const [name, size] of variants) {
