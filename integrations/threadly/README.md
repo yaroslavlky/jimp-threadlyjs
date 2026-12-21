@@ -95,3 +95,12 @@ All completed image results were byte-identical to direct Jimp. ThreadlyJS
 did not win on wall time in this environment; the eight-worker attempt
 encountered a startup timeout. Do not treat this shared-VM experiment as
 a definitive performance ranking.
+
+## Follow-up optimization and profiling
+
+See [FOLLOWUP-RESULTS.md](FOLLOWUP-RESULTS.md) for controlled alternating
+measurements before/after a ThreadlyJS optimization. The source change is
+provided as [a patch against ThreadlyJS](threadly-optimization.patch).
+`profile.mjs` measures wall time and worker CPU/wall time separately and
+rotates the order of the warmed backends. All completed JPEG results are
+hash-checked. See the follow-up report for the commands and raw results.

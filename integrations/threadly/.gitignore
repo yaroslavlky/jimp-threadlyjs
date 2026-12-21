@@ -2,3 +2,4 @@ node_modules/
 bench.log
 reverse.log
 test.log
+profile*.log

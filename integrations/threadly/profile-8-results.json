@@ -1,0 +1,31 @@
+{
+  "environment": {
+    "node": "v24.24.0",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logicalAvailable": 9
+  },
+  "n": 10,
+  "size": 8,
+  "rounds": 1,
+  "reference": "36a698e796289dcbe90bf3ea26624a39f53f44751ea8764469356abfe2dfc214",
+  "inputBytes": 11269,
+  "observations": [
+    {
+      "name": "candidate",
+      "round": 0,
+      "ms": 1454.4238729999997,
+      "lagMs": 76.72430399999575,
+      "peakRssMiB": 666.42578125,
+      "workerWallMs": 8606.675769999987,
+      "workerCpuMs": 5263.142999999999
+    }
+  ],
+  "startup": [
+    {
+      "name": "candidate",
+      "ms": 21649.590158
+    }
+  ],
+  "probe": [],
+  "failures": []
+}

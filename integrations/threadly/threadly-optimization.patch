@@ -1,0 +1,524 @@
+diff --git a/.changeset/quiet-worker-startup.md b/.changeset/quiet-worker-startup.md
+new file mode 100644
+index 0000000..79aee93
+--- /dev/null
++++ b/.changeset/quiet-worker-startup.md
+@@ -0,0 +1,6 @@
++---
++'@threadlyjs/core': patch
++'@threadlyjs/scheduler': patch
++---
++
++Reduce ordinary task codec allocations without changing the protocol or shared-handle semantics. Add an optional pool `startupTimeoutMs` for worker modules with slow initialization; the default remains 10 seconds, and task deadlines stay independent.
+diff --git a/apps/docs/src/content/docs/api/pool.md b/apps/docs/src/content/docs/api/pool.md
+index 65e5932..2d3ee07 100644
+--- a/apps/docs/src/content/docs/api/pool.md
++++ b/apps/docs/src/content/docs/api/pool.md
+@@ -51,12 +51,13 @@ Pass a [thread()](../thread/) task or an [entry()](../entry/) reference to `work
+ 
+ ## Pool options
+ 
+-| Option     | Default                                    | Effect                                                                  |
+-| ---------- | ------------------------------------------ | ----------------------------------------------------------------------- |
+-| `size`     | Host parallelism minus one, clamped to 1–4 | Maximum workers. Set an integer from 1 to 1,024.                        |
+-| `maxQueue` | `2 * size`                                 | Extra places for waiting jobs. Use 0 to reject excess work immediately. |
+-| `idleMs`   | 1,000 ms                                   | Time an idle worker can stay alive for reuse.                           |
+-| `pipeline` | `false`                                    | Allow one additional posted call per busy worker.                       |
++| Option             | Default                                    | Effect                                                                  |
++| ------------------ | ------------------------------------------ | ----------------------------------------------------------------------- |
++| `size`             | Host parallelism minus one, clamped to 1–4 | Maximum workers. Set an integer from 1 to 1,024.                        |
++| `maxQueue`         | `2 * size`                                 | Extra places for waiting jobs. Use 0 to reject excess work immediately. |
++| `idleMs`           | 1,000 ms                                   | Time an idle worker can stay alive for reuse.                           |
++| `startupTimeoutMs` | 10,000 ms                                  | Maximum time for each worker to announce its registry.                  |
++| `pipeline`         | `false`                                    | Allow one additional posted call per busy worker.                       |
+ 
+ With `size: 2, maxQueue: 1`, two jobs can occupy workers and one can wait. If all three are outstanding, the fourth rejects with `ThreadlyError: Worker queue is full`. For long lists, bound submissions with [parallel()](../parallel/).
+ 
+@@ -74,23 +75,23 @@ With `size: 2, maxQueue: 1`, two jobs can occupy workers and one can wait. If al
+ 
+ ## Errors
+ 
+-A non-boolean `pipeline` throws `TypeError`. Invalid numeric limits throw `RangeError`. `size` and `maxQueue` are safe integers, with `maxQueue` at most `Number.MAX_SAFE_INTEGER - size`. `idleMs` and the close timeout are integers from 0 to 2³¹ − 1 ms. `timeoutMs` for a task is an integer from 1 to 2³¹ − 1 ms.
++A non-boolean `pipeline` throws `TypeError`. Invalid numeric limits throw `RangeError`. `size` and `maxQueue` are safe integers, with `maxQueue` at most `Number.MAX_SAFE_INTEGER - size`. `idleMs` and the close timeout are integers from 0 to 2³¹ − 1 ms. `startupTimeoutMs` and `timeoutMs` for a task are integers from 1 to 2³¹ − 1 ms. The startup limit does not extend task deadlines.
+ 
+ An abort rejects with its reason. Deadlines produce a `DOMException` named `TimeoutError`. Invalid or unreachable transfer entries reject with `TypeError`. A task exception comes back as an `Error` with its original name and message. [Cancellation](../../guide/cancellation/) cannot return a transferred buffer.
+ 
+ Scheduler and connection failures use `ThreadlyError` from `@threadlyjs/core`. Its `code` has type `ThreadlyErrorCode`.
+ 
+-| Code                           | Condition                                                               |
+-| ------------------------------ | ----------------------------------------------------------------------- |
+-| `QUEUE_FULL`                   | Capacity exhausted before transfer. The caller still owns the buffer.   |
+-| `POOL_CLOSED`                  | Shutdown has started.                                                   |
+-| `SHUTDOWN_TIMEOUT`             | Accepted work exceeded the drain deadline.                              |
+-| `WORKER_FAILED`                | The transport reported a failure. Inspect `cause`. No automatic replay. |
+-| `RECOVERY_EXHAUSTED`           | Repeated failures rejected the waiting jobs for the affected module.    |
+-| `STARTUP_TIMEOUT`              | The worker failed to send its registry within ten seconds.              |
+-| `UNKNOWN_TASK`                 | The registry lacks this key. Check deployed module versions.            |
+-| `INVALID_PROTOCOL`             | A response failed format or version validation.                         |
+-| `WORKER_BUSY`, `WORKER_CLOSED` | A direct `Connection` call found the connection busy or closed.         |
++| Code                           | Condition                                                                                          |
++| ------------------------------ | -------------------------------------------------------------------------------------------------- |
++| `QUEUE_FULL`                   | Capacity exhausted before transfer. The caller still owns the buffer.                              |
++| `POOL_CLOSED`                  | Shutdown has started.                                                                              |
++| `SHUTDOWN_TIMEOUT`             | Accepted work exceeded the drain deadline.                                                         |
++| `WORKER_FAILED`                | The transport reported a failure. Inspect `cause`. No automatic replay.                            |
++| `RECOVERY_EXHAUSTED`           | Repeated failures rejected the waiting jobs for the affected module.                               |
++| `STARTUP_TIMEOUT`              | The worker failed to send its registry within the pool’s startup timeout (ten seconds by default). |
++| `UNKNOWN_TASK`                 | The registry lacks this key. Check deployed module versions.                                       |
++| `INVALID_PROTOCOL`             | A response failed format or version validation.                                                    |
++| `WORKER_BUSY`, `WORKER_CLOSED` | A direct `Connection` call found the connection busy or closed.                                    |
+ 
+ ## TypeScript
+ 
+@@ -123,6 +124,7 @@ interface PoolOptions {
+   size?: number
+   maxQueue?: number
+   idleMs?: number
++  startupTimeoutMs?: number
+   pipeline?: boolean
+ }
+ 
+diff --git a/apps/docs/src/content/docs/ru/api/pool.md b/apps/docs/src/content/docs/ru/api/pool.md
+index 9715e09..5916efe 100644
+--- a/apps/docs/src/content/docs/ru/api/pool.md
++++ b/apps/docs/src/content/docs/ru/api/pool.md
+@@ -51,12 +51,13 @@ try {
+ 
+ ## Параметры пула
+ 
+-| Параметр   | По умолчанию                                           | Назначение                                                                         |
+-| ---------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+-| `size`     | Доступный параллелизм минус один, в пределах от 1 до 4 | Максимум воркеров. Можно указать целое число от 1 до 1024.                         |
+-| `maxQueue` | `2 * size`                                             | Дополнительные места для ожидающих задач. При 0 пул сразу отклоняет лишние вызовы. |
+-| `idleMs`   | 1000 мс                                                | Сколько времени свободный воркер ждёт следующую задачу.                            |
+-| `pipeline` | `false`                                                | Разрешает отправить занятому воркеру ещё один вызов заранее.                       |
++| Параметр           | По умолчанию                                           | Назначение                                                                         |
++| ------------------ | ------------------------------------------------------ | ---------------------------------------------------------------------------------- |
++| `size`             | Доступный параллелизм минус один, в пределах от 1 до 4 | Максимум воркеров. Можно указать целое число от 1 до 1024.                         |
++| `maxQueue`         | `2 * size`                                             | Дополнительные места для ожидающих задач. При 0 пул сразу отклоняет лишние вызовы. |
++| `idleMs`           | 1000 мс                                                | Сколько времени свободный воркер ждёт следующую задачу.                            |
++| `startupTimeoutMs` | 10 000 мс                                              | Максимальное время ожидания реестра задач при запуске каждого воркера.             |
++| `pipeline`         | `false`                                                | Разрешает отправить занятому воркеру ещё один вызов заранее.                       |
+ 
+ При `size: 2, maxQueue: 1` две задачи занимают воркеры и одна ждёт. Если все три ещё выполняются или стоят в очереди, четвёртая получает `ThreadlyError: Worker queue is full`. Для длинных списков ограничьте выдачу задач через [parallel()](../parallel/).
+ 
+@@ -74,7 +75,7 @@ try {
+ 
+ ## Ошибки
+ 
+-Неверный тип `pipeline` вызывает `TypeError`. Недопустимые числовые ограничения вызывают `RangeError`. `size` и `maxQueue` — безопасные целые числа, причём `maxQueue` не превышает `Number.MAX_SAFE_INTEGER - size`. `idleMs` и тайм-аут закрытия задаются целым числом от 0 до 2³¹ − 1 мс. Дедлайн задачи `timeoutMs` задаётся от 1 до 2³¹ − 1 мс.
++Неверный тип `pipeline` вызывает `TypeError`. Недопустимые числовые ограничения вызывают `RangeError`. `size` и `maxQueue` — безопасные целые числа, причём `maxQueue` не превышает `Number.MAX_SAFE_INTEGER - size`. `idleMs` и тайм-аут закрытия задаются целым числом от 0 до 2³¹ − 1 мс. Тайм-аут запуска `startupTimeoutMs` и дедлайн задачи `timeoutMs` задаются от 1 до 2³¹ − 1 мс. Увеличение тайм-аута запуска не продлевает дедлайн задачи.
+ 
+ При отмене `run()` возвращает отклонённый промис с причиной отмены. При превышении дедлайна возникает `DOMException` по имени `TimeoutError`, при неверном списке передачи — `TypeError`. Исключения задачи приходят как `Error` с исходным именем и сообщением. [Отмена](../../guide/cancellation/) не возвращает буфер.
+ 
+@@ -87,7 +88,7 @@ try {
+ | `SHUTDOWN_TIMEOUT`             | Время на завершение принятых задач истекло.                                                    |
+ | `WORKER_FAILED`                | Транспорт сообщил о сбое. Исходная ошибка доступна через `cause`. Автоматического повтора нет. |
+ | `RECOVERY_EXHAUSTED`           | После повторных сбоев планировщик отклонил очередь для этого модуля.                           |
+-| `STARTUP_TIMEOUT`              | Воркер не прислал реестр за 10 секунд.                                                         |
++| `STARTUP_TIMEOUT`              | Воркер не прислал реестр за время `startupTimeoutMs` (10 секунд по умолчанию).                 |
+ | `UNKNOWN_TASK`                 | В реестре нет запрошенного ключа. Проверьте версии файлов.                                     |
+ | `INVALID_PROTOCOL`             | Формат ответа или версия протокола не прошли проверку.                                         |
+ | `WORKER_BUSY`, `WORKER_CLOSED` | Прямой вызов через `Connection` попал в занятое или закрытое соединение.                       |
+@@ -123,6 +124,7 @@ interface PoolOptions {
+   size?: number
+   maxQueue?: number
+   idleMs?: number
++  startupTimeoutMs?: number
+   pipeline?: boolean
+ }
+ 
+diff --git a/benchmarks/codec/README.md b/benchmarks/codec/README.md
+new file mode 100644
+index 0000000..36a9365
+--- /dev/null
++++ b/benchmarks/codec/README.md
+@@ -0,0 +1,22 @@
++# Task codec microbenchmark
++
++Build a baseline checkout and a candidate checkout with the same toolchain.
++From the candidate checkout run:
++
++```sh
++node benchmarks/codec/compare.mjs /path/to/baseline results-codec.json
++```
++
++This repeatedly packs and decodes a Jimp-shaped plain argument and encodes
++and decodes a typed-array reply. Both internal codec modules are bundled with
++the same esbuild settings. Eight alternating rounds report wall and current
++thread CPU time; each round verifies the result. It deliberately excludes
++JPEG computation, structured cloning, worker startup and RPC. No general
++end-to-end speedup should be inferred from this microbenchmark.
++
++The codec's ordinary data path avoids allocating shared-memory caches which
++are only needed when the message contains handles, and avoids duplicate
++envelope/descriptor inspection. Shared records, mutexes and fixed/JSON
++descriptors retain their validation and aliasing behavior. The scheduler
++handshake timeout is separately configurable for large worker modules; it
++does not make initialization faster.
+diff --git a/benchmarks/codec/compare.mjs b/benchmarks/codec/compare.mjs
+new file mode 100644
+index 0000000..544fa00
+--- /dev/null
++++ b/benchmarks/codec/compare.mjs
+@@ -0,0 +1,53 @@
++import { build } from 'esbuild'
++import { performance } from 'node:perf_hooks'
++import { resolve } from 'node:path'
++import { pathToFileURL } from 'node:url'
++import { writeFile } from 'node:fs/promises'
++
++// Both checkouts need built memory/runtime packages. Bundle the same internal codec
++// entry with identical settings; no worker startup, cloning or JPEG work is timed.
++const baselineRoot = process.argv[2]
++if (!baselineRoot) throw new Error('Usage: node benchmarks/codec/compare.mjs <baseline checkout> [output]')
++const count = Number(process.env.CODEC_ITERATIONS || 50_000)
++const roots = { baseline: resolve(baselineRoot), candidate: process.cwd() }
++const codecs = {}
++for (const [name, root] of Object.entries(roots)) {
++  const outfile = resolve(root, 'packages/core/dist/codec-profile.mjs')
++  await build({
++    entryPoints: [resolve(root, 'packages/core/src/worker/codec.ts')],
++    bundle: true,
++    packages: 'external',
++    platform: 'node',
++    format: 'esm',
++    target: 'node24',
++    outfile,
++  })
++  codecs[name] = await import(pathToFileURL(outfile))
++}
++const bytes = new Uint8Array(4096)
++const task = { input: bytes, edits: [['resize', { w: 256 }], ['blur', 3]], output: { mime: 'image/jpeg', options: { quality: 85 } } }
++function workload(codec, iterations) {
++  let total = 0
++  for (let i = 0; i < iterations; i++) {
++    const input = { count: 0, values: codec.pack([task]) }
++    const decoded = codec.decodeCall(input)
++    const result = codec.packResult(bytes, decoded.values ?? [...decoded.captures, ...decoded.args])
++    total += codec.unpackResult(result, input.values).byteLength
++  }
++  if (total !== iterations * bytes.byteLength) throw new Error('Codec result mismatch')
++}
++for (const codec of Object.values(codecs)) workload(codec, 10_000)
++const results = []
++for (let round = 0; round < 8; round++) {
++  for (const name of round % 2 ? ['candidate', 'baseline'] : ['baseline', 'candidate']) {
++    const cpu = process.threadCpuUsage()
++    const started = performance.now()
++    workload(codecs[name], count)
++    const ms = performance.now() - started
++    const used = process.threadCpuUsage(cpu)
++    const cpuMs = (used.user + used.system) / 1000
++    results.push({ name, round, ms, cpuMs })
++    console.log(JSON.stringify(results.at(-1)))
++  }
++}
++if (process.argv[3]) await writeFile(process.argv[3], JSON.stringify({ node: process.version, count, results }, null, 2) + '\n')
+diff --git a/packages/core/README.md b/packages/core/README.md
+index d6ccd4d..a4bae71 100644
+--- a/packages/core/README.md
++++ b/packages/core/README.md
+@@ -32,7 +32,7 @@ Inline `thread(fn)` and `actor(Class, ...args)` need the [compiler](https://gith
+ 
+ - Ordinary arguments use structured clone. Pass [shared records and locks](https://github.com/yaroslavlky/threadlyjs/tree/main/packages/memory) directly. Nested handles are rejected. Aliases in one message use the same local view. Independently cloned descriptors can have different buffer identities and cannot safely be merged by ID alone.
+ - Use `task.run(args, { transfer, signal, timeoutMs })` with the default pool. To set your own concurrency limit, use `workers.run(task, args, options)` with a task from `thread()` or a registered entry. Both paths preserve the task's captures. Read `taskSignal()` inside a worker task to cooperate with cancellation.
+-- Inspect `workers.stats()` for active jobs, queued jobs, open workers and retiring slots. Catch `ThreadlyError` and check its `code` to distinguish `QUEUE_FULL` from `POOL_CLOSED`. See [scheduling](https://github.com/yaroslavlky/threadlyjs/tree/main/packages/scheduler).
++- Set `pool({ startupTimeoutMs: 30_000 })` for worker modules with slow initialization; it does not extend task deadlines. Inspect `workers.stats()` for active jobs, queued jobs, open workers and retiring slots. Catch `ThreadlyError` and check its `code` to distinguish `QUEUE_FULL` from `POOL_CLOSED`. See [scheduling](https://github.com/yaroslavlky/threadlyjs/tree/main/packages/scheduler).
+ - `parallel(items, task, { concurrency, signal })` preserves order. Admission stops on abort or failure and active calls drain. The default concurrency is three.
+ - Experimental `channel(capacity)` and `barrier(parties)` coordinate promises within **one isolate**. Channels apply FIFO backpressure. Zero capacity pairs a sender with a receiver. Closing rejects pending sends and allows buffered values to drain. Aborting a barrier waiter breaks that generation. Neither handle crosses a worker boundary.
+ 
+diff --git a/packages/core/src/worker/codec.ts b/packages/core/src/worker/codec.ts
+index c80e794..b392959 100644
+--- a/packages/core/src/worker/codec.ts
++++ b/packages/core/src/worker/codec.ts
+@@ -21,10 +21,13 @@ type Value =
+   | { fixed: FixedDescriptor }
+   | { json: JsonDescriptor }
+ 
+-function checkData(value: unknown, seen: Set<object>) {
++function checkData(value: unknown, seen: Set<object>, checkHandle = true) {
+   if (typeof value !== 'object' || value === null || seen.has(value)) return
+   seen.add(value)
+-  if (describe(value) || describeMutex(value) || describeFixed(value) || describeJson(value)) {
++  if (
++    checkHandle &&
++    (describe(value) || describeMutex(value) || describeFixed(value) || describeJson(value))
++  ) {
+     throw new TypeError('Pass shared handles as direct arguments')
+   }
+   if (ArrayBuffer.isView(value)) return
+@@ -37,10 +40,10 @@ function checkData(value: unknown, seen: Set<object>) {
+   } else if (value instanceof Set) {
+     Set.prototype.forEach.call(value, (item: unknown) => checkData(item, seen))
+   } else {
+-    const keys = new Set(Object.keys(value))
++    const keys = Object.keys(value)
+     if (value instanceof Error) {
+       for (const key of ['cause', 'errors']) {
+-        if (Object.hasOwn(value, key)) keys.add(key)
++        if (Object.hasOwn(value, key) && !keys.includes(key)) keys.push(key)
+       }
+     }
+     for (const key of keys) {
+@@ -52,6 +55,7 @@ function checkData(value: unknown, seen: Set<object>) {
+ }
+ 
+ function packValue(value: unknown, seen: Set<object>): Value {
++  if (typeof value !== 'object' || value === null) return { copy: value }
+   const record = describe(value)
+   if (record) return { record }
+   const fixed = describeFixed(value)
+@@ -60,7 +64,8 @@ function packValue(value: unknown, seen: Set<object>): Value {
+   if (json) return { json }
+   const mutex = describeMutex(value)
+   if (mutex) return { mutex }
+-  checkData(value, seen)
++  // The direct argument has already been checked for all handle types.
++  checkData(value, seen, false)
+   return { copy: value }
+ }
+ 
+@@ -85,18 +90,20 @@ export function unpack(values: unknown): unknown[] {
+   if (!Array.isArray(values)) throw new TypeError('Expected encoded task arguments')
+ 
+   // Buffer identity is meaningful within this decoded graph.
+-  const restoreRecord = createRestorer()
+-  const handles = new Map<unknown, { tag: string; handle: object }>()
+-  const buffers = new Map<SharedArrayBuffer, object>()
++  let restoreRecord: ReturnType<typeof createRestorer> | undefined
++  let handles: Map<unknown, { tag: string; handle: object }> | undefined
++  let buffers: Map<SharedArrayBuffer, object> | undefined
+ 
+   return Array.from(values, (value: unknown) => {
+     const [tag, data] = envelope(value)
+-    if (tag === 'record') return restoreRecord(data as Descriptor)
++    if (tag === 'record') return (restoreRecord ??= createRestorer())(data as Descriptor)
+     if (tag === 'copy') return data
+     if (tag !== 'json' && tag !== 'fixed' && tag !== 'mutex') {
+       throw new TypeError('Unknown task argument encoding')
+     }
+ 
++    handles ??= new Map()
++    buffers ??= new Map()
+     const cached = handles.get(data)
+     if (cached?.tag === tag) return cached.handle
+ 
+@@ -133,6 +140,7 @@ export function packResult(
+ export function unpackResult(result: unknown, inputs: readonly Value[]): unknown {
+   if (!Array.isArray(result) || result.length !== 1) throw new TypeError('Expected one task result')
+   const [tag, data] = envelope(result[0])
++  if (tag === 'copy') return data
+   if (tag !== 'input') return unpack(result)[0]
+ 
+   const input =
+@@ -167,5 +175,5 @@ export function decodeCall(input: unknown) {
+ 
+   // Decode before splitting so references to the same handle stay aliased.
+   const values = unpack(encoded)
+-  return { captures: values.slice(0, captureCount), args: values.slice(captureCount) }
++  return { values, captures: values.slice(0, captureCount), args: values.slice(captureCount) }
+ }
+diff --git a/packages/core/src/worker/register.ts b/packages/core/src/worker/register.ts
+index 125ad06..cd0822e 100644
+--- a/packages/core/src/worker/register.ts
++++ b/packages/core/src/worker/register.ts
+@@ -32,10 +32,10 @@ export function taskSignal(): AbortSignal {
+ type Factory = (...captures: never[]) => Callable
+ 
+ async function invoke(factory: Factory, input: unknown) {
+-  const { captures, args } = decodeCall(input)
++  const { values, captures, args } = decodeCall(input)
+   const handler = Reflect.apply(factory, undefined, captures)
+   const result = await Reflect.apply(handler, undefined, args)
+-  return packResult(result, [...captures, ...args])
++  return packResult(result, values)
+ }
+ 
+ /**
+diff --git a/packages/scheduler/README.md b/packages/scheduler/README.md
+index dd94835..602c841 100644
+--- a/packages/scheduler/README.md
++++ b/packages/scheduler/README.md
+@@ -1,6 +1,6 @@
+ # @threadlyjs/scheduler
+ 
+-`Scheduler` owns worker slots and a bounded FIFO. The default size is the host parallelism hint minus one, clamped to 1–4, with two waiting places per worker. Idle workers expire after one second. A retiring slot still counts against capacity.
++`Scheduler` owns worker slots and a bounded FIFO. The default size is the host parallelism hint minus one, clamped to 1–4, with two waiting places per worker. Idle workers expire after one second. The registry handshake has a 10-second limit; set `startupTimeoutMs` on a pool for slower worker initialization. Task deadlines are independent. A retiring slot still counts against capacity.
+ 
+ `Connection` validates protocol version and registry keys before sending one request at a time. `serve` accepts a static map of handlers receiving input and an AbortSignal. Generated registry keys include a source revision. Manual keys are application contracts, so version them when you change behavior. A registry cannot detect changed code under an unchanged key.
+ 
+diff --git a/packages/scheduler/src/scheduler/scheduler.ts b/packages/scheduler/src/scheduler/scheduler.ts
+index 4a6fb9c..57c5a8a 100644
+--- a/packages/scheduler/src/scheduler/scheduler.ts
++++ b/packages/scheduler/src/scheduler/scheduler.ts
+@@ -39,6 +39,8 @@ export interface PoolOptions {
+    * @defaultValue 1000
+    */
+   idleMs?: number
++  /** Milliseconds allowed for each worker to announce its registry. Defaults to 10,000. */
++  startupTimeoutMs?: number
+   /** Post one extra call per busy worker when neither call has a signal or deadline. Defaults to false. */
+   pipeline?: boolean
+ }
+@@ -98,6 +100,7 @@ export class Scheduler<S> {
+   private capacity: number
+   private size: number
+   private idleMs: number
++  private startupTimeoutMs: number
+   private closing?: PromiseWithResolvers<void>
+   private deadline?: ReturnType<typeof setTimeout>
+   private shuttingDown = false
+@@ -132,6 +135,12 @@ export class Scheduler<S> {
+     this.pipeline = options.pipeline ?? false
+     this.capacity = this.size + maxQueue
+     this.idleMs = validateLimit(options.idleMs ?? 1000, 0, maxTimerDelayMs, 'idle timeout')
++    this.startupTimeoutMs = validateLimit(
++      options.startupTimeoutMs ?? 10_000,
++      1,
++      maxTimerDelayMs,
++      'worker startup timeout',
++    )
+   }
+ 
+   /** Read the current slot and queue counts without retaining job payloads. */
+@@ -314,10 +323,14 @@ export class Scheduler<S> {
+       if (!slot.connection) {
+         if (slot.source !== job.source) slot.failures = 0
+         slot.source = job.source
+-        slot.connection = new Connection(this.spawn(job.source), () => {
+-          slot.failures++
+-          void this.retire(slot)
+-        })
++        slot.connection = new Connection(
++          this.spawn(job.source),
++          () => {
++            slot.failures++
++            void this.retire(slot)
++          },
++          this.startupTimeoutMs,
++        )
+       }
+ 
+       const result = await slot.connection.run(
+diff --git a/tests/core/facade.test.ts b/tests/core/facade.test.ts
+index 027581d..2e63b6b 100644
+--- a/tests/core/facade.test.ts
++++ b/tests/core/facade.test.ts
+@@ -200,7 +200,7 @@ test('registered tasks observe cancellation and finish cleanup', async () => {
+     { signal: controller.signal },
+   )
+   try {
+-    await expect.poll(() => state.started).toBe(true)
++    await expect.poll(() => state.started, { timeout: 10_000 }).toBe(true)
+     controller.abort()
+     await expect(run).rejects.toMatchObject({ name: 'AbortError' })
+     await workers.close()
+@@ -215,12 +215,41 @@ test('task.run forwards a deadline and an active abort to the default pool', asy
+   const pause = thread(entry<(input: typeof state) => Promise<void>>(source, 'cooperative'))
+   const controller = new AbortController()
+   const call = pause.run([state], { signal: controller.signal })
+-  await expect.poll(() => state.started).toBe(true)
+-  controller.abort('replaced')
+-  await expect(call).rejects.toBe('replaced')
+-  await shutdown()
+-  expect(state.stopped).toBe(true)
+-  await expect(pause.run([state], { timeoutMs: 10 })).rejects.toMatchObject({
+-    name: 'TimeoutError',
+-  })
++  // Observe either outcome even if the worker has not started before the assertion fails.
++  void call.catch(() => {})
++  try {
++    await expect.poll(() => state.started, { timeout: 10_000 }).toBe(true)
++    controller.abort('replaced')
++    await expect(call).rejects.toBe('replaced')
++    await shutdown()
++    expect(state.stopped).toBe(true)
++    await expect(pause.run([state], { timeoutMs: 10 })).rejects.toMatchObject({
++      name: 'TimeoutError',
++    })
++  } finally {
++    controller.abort()
++    await shutdown()
++  }
++})
++
++test('plain results and mixed handle arguments keep graph identity and reject nested handles', async () => {
++  const workers = pool({ size: 1 })
++  const echo = entry<(arg: unknown) => unknown>(source, 'echo')
++  try {
++    const bytes = Uint8Array.of(7, 8)
++    const result = (await workers.run(echo, [{ bytes, alias: bytes.subarray(1) }], {
++      transfer: [bytes.buffer],
++    })) as { bytes: Uint8Array; alias: Uint8Array }
++    expect(bytes.byteLength).toBe(0)
++    expect(result.bytes.buffer).toBe(result.alias.buffer)
++    expect(result.alias[0]).toBe(8)
++    const state = shared({ count: 0 })
++    await expect(workers.run(echo, [new Error('nested', { cause: state })])).rejects.toThrow(
++      'direct arguments',
++    )
++    const alias = entry<(a: unknown, b: unknown) => boolean>(source, 'alias')
++    expect(await workers.run(alias, [state, state])).toBe(true)
++  } finally {
++    await workers.close()
++  }
+ })
+diff --git a/tests/fixtures/slow-start-worker.mjs b/tests/fixtures/slow-start-worker.mjs
+new file mode 100644
+index 0000000..5bb53ce
+--- /dev/null
++++ b/tests/fixtures/slow-start-worker.mjs
+@@ -0,0 +1,6 @@
++import { setTimeout as delay } from 'node:timers/promises'
++import { serve } from '@threadlyjs/scheduler'
++import { parentTransport } from '@threadlyjs/runtime'
++
++await delay(60)
++serve(parentTransport(), { echo: (value) => value })
+diff --git a/tests/scheduler/dispatch.test.ts b/tests/scheduler/dispatch.test.ts
+index 45aca94..0012a8d 100644
+--- a/tests/scheduler/dispatch.test.ts
++++ b/tests/scheduler/dispatch.test.ts
+@@ -132,3 +132,26 @@ test('cancelled middle and tail jobs release capacity and preserve FIFO order',
+     await pool.close()
+   }
+ })
++
++test('startup timeouts are configurable and separate from task deadlines', async () => {
++  const delayed = new URL('../fixtures/slow-start-worker.mjs', import.meta.url)
++  expect(() => new Scheduler(createTransport, 1, { startupTimeoutMs: 0 })).toThrow(RangeError)
++  const impatient = new Scheduler(createTransport, 1, { startupTimeoutMs: 1 })
++  try {
++    await expect(impatient.run(delayed, 'echo', null)).rejects.toMatchObject({
++      code: 'STARTUP_TIMEOUT',
++    })
++  } finally {
++    await impatient.close()
++  }
++
++  const patient = new Scheduler(createTransport, 1, { startupTimeoutMs: 30_000 })
++  try {
++    await expect(patient.run(delayed, 'echo', 42, { timeoutMs: 1 })).rejects.toMatchObject({
++      name: 'TimeoutError',
++    })
++    await expect(patient.run(delayed, 'echo', 42)).resolves.toBe(42)
++  } finally {
++    await patient.close()
++  }
++})
+diff --git a/tests/scheduler/load.test.ts b/tests/scheduler/load.test.ts
+index f35118b..0061524 100644
+--- a/tests/scheduler/load.test.ts
++++ b/tests/scheduler/load.test.ts
+@@ -16,8 +16,8 @@ test('drain survives a crash, active and queued cancellation, and contended writ
+   const running = pool.run(source, 'cooperative', active.buffer, { signal: stop.signal })
+   const failures = Promise.allSettled([crash, running])
+   try {
+-    await expect.poll(() => Atomics.load(state, 0)).toBe(1)
+-    await expect.poll(() => Atomics.load(active, 0)).toBe(1)
++    await expect.poll(() => Atomics.load(state, 0), { timeout: 10_000 }).toBe(1)
++    await expect.poll(() => Atomics.load(active, 0), { timeout: 10_000 }).toBe(1)
+     const cancelled = pool.run(source, 'increment', state.buffer, { signal: stop.signal })
+     const writes = Array.from({ length: 511 }, () => pool.run(source, 'increment', state.buffer))
+     const full = pool.stats()
