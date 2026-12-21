@@ -1,0 +1,533 @@
+{
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "release": "6.18.64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logicalAvailable": 9,
+    "memoryGiB": 9.733627319335938
+  },
+  "versions": {
+    "jimp": "2.3.0",
+    "nativeWorker": "2.3.0",
+    "threadly": "0.1.0",
+    "piscina": "5.4.0"
+  },
+  "fixture": {
+    "path": "../../packages/docs/public/lut/dice.jpg",
+    "width": 360,
+    "height": 270,
+    "inputBytes": 11269,
+    "outputSha256": "36a698e796289dcbe90bf3ea26624a39f53f44751ea8764469356abfe2dfc214",
+    "edits": [
+      [
+        "resize",
+        {
+          "w": 256
+        }
+      ],
+      [
+        "blur",
+        3
+      ],
+      [
+        "greyscale"
+      ]
+    ]
+  },
+  "rounds": 3,
+  "results": [
+    {
+      "name": "main",
+      "size": 1,
+      "phase": "cold",
+      "n": 1,
+      "ms": 240.00792999999976
+    },
+    {
+      "name": "main",
+      "size": 1,
+      "phase": "warm",
+      "n": 1,
+      "round": 0,
+      "ms": 95.30151800000021,
+      "imagesPerSecond": 10.493012293885998,
+      "maxLagMs": 94.36086399999931,
+      "eventLoopP99Ms": 99.221503,
+      "sampledPeakRssMiB": 107.21484375,
+      "rssStartMiB": 101.71484375
+    },
+    {
+      "name": "main",
+      "size": 1,
+      "phase": "warm",
+      "n": 1,
+      "round": 1,
+      "ms": 208.06704700000046,
+      "imagesPerSecond": 4.806143089059161,
+      "maxLagMs": 207.103658,
+      "eventLoopP99Ms": 208.535551,
+      "sampledPeakRssMiB": 113.08984375,
+      "rssStartMiB": 107.21484375
+    },
+    {
+      "name": "main",
+      "size": 1,
+      "phase": "warm",
+      "n": 1,
+      "round": 2,
+      "ms": 102.05893199999991,
+      "imagesPerSecond": 9.798260479543337,
+      "maxLagMs": 101.43431599999985,
+      "eventLoopP99Ms": 104.595455,
+      "sampledPeakRssMiB": 118.83984375,
+      "rssStartMiB": 113.08984375
+    },
+    {
+      "name": "main",
+      "size": 1,
+      "phase": "warm",
+      "n": 10,
+      "round": 0,
+      "ms": 1200.086268,
+      "imagesPerSecond": 8.332734293065005,
+      "maxLagMs": 1200.46576,
+      "eventLoopP99Ms": 1203.765247,
+      "sampledPeakRssMiB": 131.046875,
+      "rssStartMiB": 118.96484375
+    },
+    {
+      "name": "main",
+      "size": 1,
+      "phase": "warm",
+      "n": 10,
+      "round": 1,
+      "ms": 662.2126840000001,
+      "imagesPerSecond": 15.100888644410198,
+      "maxLagMs": 664.0568459999995,
+      "eventLoopP99Ms": 667.418623,
+      "sampledPeakRssMiB": 141.5,
+      "rssStartMiB": 131.171875
+    },
+    {
+      "name": "main",
+      "size": 1,
+      "phase": "warm",
+      "n": 10,
+      "round": 2,
+      "ms": 785.5976690000007,
+      "imagesPerSecond": 12.729162005698354,
+      "maxLagMs": 785.0838870000007,
+      "eventLoopP99Ms": 790.102015,
+      "sampledPeakRssMiB": 151.328125,
+      "rssStartMiB": 141.5
+    },
+    {
+      "name": "main",
+      "size": 1,
+      "phase": "warm",
+      "n": 100,
+      "round": 0,
+      "ms": 7188.740586000002,
+      "imagesPerSecond": 13.910642455891226,
+      "maxLagMs": 7187.806731999999,
+      "eventLoopP99Ms": 7193.231359,
+      "sampledPeakRssMiB": 222.1328125,
+      "rssStartMiB": 151.328125
+    },
+    {
+      "name": "jimp",
+      "size": 4,
+      "phase": "cold",
+      "n": 1,
+      "ms": 1135.2929580000018
+    },
+    {
+      "name": "jimp",
+      "size": 4,
+      "phase": "warm",
+      "n": 1,
+      "round": 0,
+      "ms": 125.75976699999956,
+      "imagesPerSecond": 7.951668676358183,
+      "maxLagMs": 11.17812000000049,
+      "eventLoopP99Ms": 13.484031,
+      "sampledPeakRssMiB": 473.87109375,
+      "rssStartMiB": 473.87109375
+    },
+    {
+      "name": "jimp",
+      "size": 4,
+      "phase": "warm",
+      "n": 1,
+      "round": 1,
+      "ms": 76.80824600000051,
+      "imagesPerSecond": 13.019435439262516,
+      "maxLagMs": 1.6228190000001632,
+      "eventLoopP99Ms": 6.488063,
+      "sampledPeakRssMiB": 479.01953125,
+      "rssStartMiB": 473.51953125
+    },
+    {
+      "name": "jimp",
+      "size": 4,
+      "phase": "warm",
+      "n": 1,
+      "round": 2,
+      "ms": 100.60236499999883,
+      "imagesPerSecond": 9.940124171037247,
+      "maxLagMs": 1.8254830000005313,
+      "eventLoopP99Ms": 6.860799,
+      "sampledPeakRssMiB": 485.89453125,
+      "rssStartMiB": 479.01953125
+    },
+    {
+      "name": "jimp",
+      "size": 4,
+      "phase": "warm",
+      "n": 10,
+      "round": 0,
+      "ms": 922.247707999999,
+      "imagesPerSecond": 10.843073843670654,
+      "maxLagMs": 129.6075520000013,
+      "eventLoopP99Ms": 19.398655,
+      "sampledPeakRssMiB": 522.3203125,
+      "rssStartMiB": 484.37109375
+    },
+    {
+      "name": "jimp",
+      "size": 4,
+      "phase": "warm",
+      "n": 10,
+      "round": 1,
+      "ms": 801.6025139999983,
+      "imagesPerSecond": 12.475010775727208,
+      "maxLagMs": 21.122143000000506,
+      "eventLoopP99Ms": 19.611647,
+      "sampledPeakRssMiB": 554.6640625,
+      "rssStartMiB": 518.44921875
+    },
+    {
+      "name": "jimp",
+      "size": 4,
+      "phase": "warm",
+      "n": 10,
+      "round": 2,
+      "ms": 459.1312429999998,
+      "imagesPerSecond": 21.780264690024598,
+      "maxLagMs": 22.641397999999754,
+      "eventLoopP99Ms": 14.172159,
+      "sampledPeakRssMiB": 561.01953125,
+      "rssStartMiB": 552.515625
+    },
+    {
+      "name": "jimp",
+      "size": 4,
+      "phase": "warm",
+      "n": 100,
+      "round": 0,
+      "ms": 4760.301528,
+      "imagesPerSecond": 21.00707264273113,
+      "maxLagMs": 243.9638440000017,
+      "eventLoopP99Ms": 44.072959,
+      "sampledPeakRssMiB": 603.39453125,
+      "rssStartMiB": 561.14453125
+    },
+    {
+      "name": "piscina",
+      "size": 4,
+      "phase": "cold",
+      "n": 1,
+      "ms": 2605.2360320000007
+    },
+    {
+      "name": "piscina",
+      "size": 4,
+      "phase": "warm",
+      "n": 1,
+      "round": 0,
+      "ms": 111.4303080000027,
+      "imagesPerSecond": 8.974219114605479,
+      "maxLagMs": 8.193170999998983,
+      "eventLoopP99Ms": 13.205503,
+      "sampledPeakRssMiB": 467.91015625,
+      "rssStartMiB": 464.28515625
+    },
+    {
+      "name": "piscina",
+      "size": 4,
+      "phase": "warm",
+      "n": 1,
+      "round": 1,
+      "ms": 119.59193999999843,
+      "imagesPerSecond": 8.361767523798118,
+      "maxLagMs": 3.968367000001308,
+      "eventLoopP99Ms": 8.962047,
+      "sampledPeakRssMiB": 471.28515625,
+      "rssStartMiB": 467.91015625
+    },
+    {
+      "name": "piscina",
+      "size": 4,
+      "phase": "warm",
+      "n": 1,
+      "round": 2,
+      "ms": 200.26787899999908,
+      "imagesPerSecond": 4.9933119828966905,
+      "maxLagMs": 6.770335000001069,
+      "eventLoopP99Ms": 11.755519,
+      "sampledPeakRssMiB": 474.78515625,
+      "rssStartMiB": 471.28515625
+    },
+    {
+      "name": "piscina",
+      "size": 4,
+      "phase": "warm",
+      "n": 10,
+      "round": 0,
+      "ms": 2650.453150000001,
+      "imagesPerSecond": 3.7729397329660386,
+      "maxLagMs": 91.9451939999999,
+      "eventLoopP99Ms": 40.730623,
+      "sampledPeakRssMiB": 483.19140625,
+      "rssStartMiB": 474.91015625
+    },
+    {
+      "name": "piscina",
+      "size": 4,
+      "phase": "warm",
+      "n": 10,
+      "round": 1,
+      "ms": 1643.384091,
+      "imagesPerSecond": 6.085004750115961,
+      "maxLagMs": 176.29612499999348,
+      "eventLoopP99Ms": 93.782015,
+      "sampledPeakRssMiB": 498.875,
+      "rssStartMiB": 483.19140625
+    },
+    {
+      "name": "piscina",
+      "size": 4,
+      "phase": "warm",
+      "n": 10,
+      "round": 2,
+      "ms": 965.1160089999976,
+      "imagesPerSecond": 10.361448682590472,
+      "maxLagMs": 60.67540900000313,
+      "eventLoopP99Ms": 30.932991,
+      "sampledPeakRssMiB": 518.54296875,
+      "rssStartMiB": 498.875
+    },
+    {
+      "name": "piscina",
+      "size": 4,
+      "phase": "warm",
+      "n": 100,
+      "round": 0,
+      "ms": 15062.069123999994,
+      "imagesPerSecond": 6.639194069336687,
+      "maxLagMs": 232.83005099999718,
+      "eventLoopP99Ms": 62.521343,
+      "sampledPeakRssMiB": 581.5703125,
+      "rssStartMiB": 508.87890625
+    },
+    {
+      "name": "threadly",
+      "size": 4,
+      "phase": "cold",
+      "n": 1,
+      "ms": 5957.421756999996
+    },
+    {
+      "name": "threadly",
+      "size": 4,
+      "phase": "warm",
+      "n": 1,
+      "round": 0,
+      "ms": 439.8406670000113,
+      "imagesPerSecond": 2.2735505718937405,
+      "maxLagMs": 20.388475999992806,
+      "eventLoopP99Ms": 19.005439,
+      "sampledPeakRssMiB": 452.390625,
+      "rssStartMiB": 448.015625
+    },
+    {
+      "name": "threadly",
+      "size": 4,
+      "phase": "warm",
+      "n": 1,
+      "round": 1,
+      "ms": 1137.030911000009,
+      "imagesPerSecond": 0.879483565772639,
+      "maxLagMs": 154.61724700000195,
+      "eventLoopP99Ms": 154.271743,
+      "sampledPeakRssMiB": 455.765625,
+      "rssStartMiB": 452.390625
+    },
+    {
+      "name": "threadly",
+      "size": 4,
+      "phase": "warm",
+      "n": 1,
+      "round": 2,
+      "ms": 382.85438299999805,
+      "imagesPerSecond": 2.611959127029258,
+      "maxLagMs": 16.653954000008525,
+      "eventLoopP99Ms": 18.743295,
+      "sampledPeakRssMiB": 460.265625,
+      "rssStartMiB": 455.765625
+    },
+    {
+      "name": "threadly",
+      "size": 4,
+      "phase": "warm",
+      "n": 10,
+      "round": 0,
+      "ms": 4207.911543000009,
+      "imagesPerSecond": 2.376475811768265,
+      "maxLagMs": 166.18824399998994,
+      "eventLoopP99Ms": 114.622463,
+      "sampledPeakRssMiB": 491.0703125,
+      "rssStartMiB": 458.328125
+    },
+    {
+      "name": "threadly",
+      "size": 4,
+      "phase": "warm",
+      "n": 10,
+      "round": 1,
+      "ms": 2720.5302190000075,
+      "imagesPerSecond": 3.67575406079324,
+      "maxLagMs": 211.37973099999363,
+      "eventLoopP99Ms": 107.151359,
+      "sampledPeakRssMiB": 512.91796875,
+      "rssStartMiB": 491.0703125
+    },
+    {
+      "name": "threadly",
+      "size": 4,
+      "phase": "warm",
+      "n": 10,
+      "round": 2,
+      "ms": 2144.034952999995,
+      "imagesPerSecond": 4.664103066980188,
+      "maxLagMs": 180.4669120000035,
+      "eventLoopP99Ms": 141.295615,
+      "sampledPeakRssMiB": 510.6953125,
+      "rssStartMiB": 489.20703125
+    },
+    {
+      "name": "threadly",
+      "size": 4,
+      "phase": "warm",
+      "n": 100,
+      "round": 0,
+      "ms": 18164.557384999993,
+      "imagesPerSecond": 5.5052263526431116,
+      "maxLagMs": 461.3408070000005,
+      "eventLoopP99Ms": 106.299391,
+      "sampledPeakRssMiB": 583.27734375,
+      "rssStartMiB": 510.8203125
+    },
+    {
+      "name": "threadly",
+      "size": 1,
+      "phase": "cold",
+      "n": 1,
+      "ms": 6624.581598999997
+    },
+    {
+      "name": "threadly",
+      "size": 1,
+      "phase": "warm",
+      "n": 10,
+      "round": 0,
+      "ms": 7338.236309,
+      "imagesPerSecond": 1.3627252624360806,
+      "maxLagMs": 280.8589659999998,
+      "eventLoopP99Ms": 139.460607,
+      "sampledPeakRssMiB": 319.15625,
+      "rssStartMiB": 302.18359375
+    },
+    {
+      "name": "threadly",
+      "size": 1,
+      "phase": "warm",
+      "n": 10,
+      "round": 1,
+      "ms": 2262.5581729999976,
+      "imagesPerSecond": 4.419775862266862,
+      "maxLagMs": 82.9503079999995,
+      "eventLoopP99Ms": 58.032127,
+      "sampledPeakRssMiB": 326.55078125,
+      "rssStartMiB": 315.05859375
+    },
+    {
+      "name": "threadly",
+      "size": 1,
+      "phase": "warm",
+      "n": 10,
+      "round": 2,
+      "ms": 2676.1981700000033,
+      "imagesPerSecond": 3.736644061751222,
+      "maxLagMs": 119.0764499999932,
+      "eventLoopP99Ms": 50.429951,
+      "sampledPeakRssMiB": 333.35546875,
+      "rssStartMiB": 322.5625
+    },
+    {
+      "name": "threadly",
+      "size": 2,
+      "phase": "cold",
+      "n": 1,
+      "ms": 3961.7497460000013
+    },
+    {
+      "name": "threadly",
+      "size": 2,
+      "phase": "warm",
+      "n": 10,
+      "round": 0,
+      "ms": 4154.108017000006,
+      "imagesPerSecond": 2.4072556512918393,
+      "maxLagMs": 303.2593510000006,
+      "eventLoopP99Ms": 101.122047,
+      "sampledPeakRssMiB": 375.2109375,
+      "rssStartMiB": 356.3203125
+    },
+    {
+      "name": "threadly",
+      "size": 2,
+      "phase": "warm",
+      "n": 10,
+      "round": 1,
+      "ms": 3147.2131489999883,
+      "imagesPerSecond": 3.1774142794165217,
+      "maxLagMs": 203.97057800000766,
+      "eventLoopP99Ms": 87.228415,
+      "sampledPeakRssMiB": 388.140625,
+      "rssStartMiB": 358.265625
+    },
+    {
+      "name": "threadly",
+      "size": 2,
+      "phase": "warm",
+      "n": 10,
+      "round": 2,
+      "ms": 1374.455660000007,
+      "imagesPerSecond": 7.2756075667074995,
+      "maxLagMs": 60.34705899999244,
+      "eventLoopP99Ms": 23.461887,
+      "sampledPeakRssMiB": 399.5,
+      "rssStartMiB": 363.75
+    }
+  ],
+  "failures": [
+    {
+      "name": "threadly",
+      "size": 8,
+      "code": "STARTUP_TIMEOUT",
+      "message": "Worker startup timed out during cold/warmup; no measured 10-image batch"
+    }
+  ]
+}

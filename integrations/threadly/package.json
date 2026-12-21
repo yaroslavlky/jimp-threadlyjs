@@ -1,0 +1,23 @@
+{
+  "name": "jimp-threadly-experiment",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.mjs",
+  "scripts": {
+    "test": "node --test test.mjs",
+    "bench": "node benchmark.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@threadlyjs/core": "0.1.0",
+    "jimp": "2.3.0"
+  },
+  "devDependencies": {
+    "@jimp/worker": "2.3.0",
+    "piscina": "5.4.0"
+  },
+  "private": true
+}

@@ -1,0 +1,226 @@
+{
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "release": "6.18.64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logicalAvailable": 9,
+    "memoryGiB": 9.733627319335938
+  },
+  "versions": {
+    "jimp": "2.3.0",
+    "nativeWorker": "2.3.0",
+    "threadly": "0.1.0",
+    "piscina": "5.4.0"
+  },
+  "fixture": {
+    "path": "../../packages/docs/public/lut/dice.jpg",
+    "width": 360,
+    "height": 270,
+    "inputBytes": 11269,
+    "outputSha256": "36a698e796289dcbe90bf3ea26624a39f53f44751ea8764469356abfe2dfc214",
+    "edits": [
+      [
+        "resize",
+        {
+          "w": 256
+        }
+      ],
+      [
+        "blur",
+        3
+      ],
+      [
+        "greyscale"
+      ]
+    ]
+  },
+  "rounds": 3,
+  "results": [
+    {
+      "name": "threadly",
+      "size": 4,
+      "phase": "cold",
+      "n": 1,
+      "ms": 9337.039485
+    },
+    {
+      "name": "threadly",
+      "size": 4,
+      "phase": "warm",
+      "n": 10,
+      "round": 0,
+      "ms": 3722.037967,
+      "imagesPerSecond": 2.686700159606405,
+      "maxLagMs": 130.54646199999843,
+      "eventLoopP99Ms": 83.755007,
+      "sampledPeakRssMiB": 386.65625,
+      "rssStartMiB": 331.09375
+    },
+    {
+      "name": "threadly",
+      "size": 4,
+      "phase": "warm",
+      "n": 10,
+      "round": 1,
+      "ms": 6073.571996999999,
+      "imagesPerSecond": 1.6464775596534353,
+      "maxLagMs": 210.90729600000122,
+      "eventLoopP99Ms": 147.718143,
+      "sampledPeakRssMiB": 402.05078125,
+      "rssStartMiB": 383.94140625
+    },
+    {
+      "name": "threadly",
+      "size": 4,
+      "phase": "warm",
+      "n": 10,
+      "round": 2,
+      "ms": 2257.1192319999973,
+      "imagesPerSecond": 4.430426119376582,
+      "maxLagMs": 113.41075699999783,
+      "eventLoopP99Ms": 93.978623,
+      "sampledPeakRssMiB": 435.28125,
+      "rssStartMiB": 400.78125
+    },
+    {
+      "name": "piscina",
+      "size": 4,
+      "phase": "cold",
+      "n": 1,
+      "ms": 5496.369894999996
+    },
+    {
+      "name": "piscina",
+      "size": 4,
+      "phase": "warm",
+      "n": 10,
+      "round": 0,
+      "ms": 2553.587038999998,
+      "imagesPerSecond": 3.9160599765246564,
+      "maxLagMs": 646.4128070000006,
+      "eventLoopP99Ms": 64.815103,
+      "sampledPeakRssMiB": 392.2109375,
+      "rssStartMiB": 375.5859375
+    },
+    {
+      "name": "piscina",
+      "size": 4,
+      "phase": "warm",
+      "n": 10,
+      "round": 1,
+      "ms": 1395.045189000004,
+      "imagesPerSecond": 7.168226577067513,
+      "maxLagMs": 145.80329999999958,
+      "eventLoopP99Ms": 101.908479,
+      "sampledPeakRssMiB": 416.62890625,
+      "rssStartMiB": 385.93359375
+    },
+    {
+      "name": "piscina",
+      "size": 4,
+      "phase": "warm",
+      "n": 10,
+      "round": 2,
+      "ms": 815.2352070000052,
+      "imagesPerSecond": 12.266398597772945,
+      "maxLagMs": 23.922772000005352,
+      "eventLoopP99Ms": 20.561919,
+      "sampledPeakRssMiB": 419.87890625,
+      "rssStartMiB": 416.75390625
+    },
+    {
+      "name": "jimp",
+      "size": 4,
+      "phase": "cold",
+      "n": 1,
+      "ms": 1987.5799879999977
+    },
+    {
+      "name": "jimp",
+      "size": 4,
+      "phase": "warm",
+      "n": 10,
+      "round": 0,
+      "ms": 3829.2721600000004,
+      "imagesPerSecond": 2.611462330742247,
+      "maxLagMs": 179.06081099999574,
+      "eventLoopP99Ms": 99.090431,
+      "sampledPeakRssMiB": 407.85546875,
+      "rssStartMiB": 382.0703125
+    },
+    {
+      "name": "jimp",
+      "size": 4,
+      "phase": "warm",
+      "n": 10,
+      "round": 1,
+      "ms": 2593.492898000004,
+      "imagesPerSecond": 3.855803888150838,
+      "maxLagMs": 309.25196499999583,
+      "eventLoopP99Ms": 123.076607,
+      "sampledPeakRssMiB": 420.1328125,
+      "rssStartMiB": 402.67578125
+    },
+    {
+      "name": "jimp",
+      "size": 4,
+      "phase": "warm",
+      "n": 10,
+      "round": 2,
+      "ms": 677.6416280000049,
+      "imagesPerSecond": 14.757062711029212,
+      "maxLagMs": 28.468786999997974,
+      "eventLoopP99Ms": 33.357823,
+      "sampledPeakRssMiB": 424.2578125,
+      "rssStartMiB": 420.1328125
+    },
+    {
+      "name": "main",
+      "size": 1,
+      "phase": "cold",
+      "n": 1,
+      "ms": 1228.4722239999974
+    },
+    {
+      "name": "main",
+      "size": 1,
+      "phase": "warm",
+      "n": 10,
+      "round": 0,
+      "ms": 1600.7784570000003,
+      "imagesPerSecond": 6.246960631104994,
+      "maxLagMs": 1598.4311279999965,
+      "eventLoopP99Ms": 1616.904191,
+      "sampledPeakRssMiB": 347.76171875,
+      "rssStartMiB": 339.34375
+    },
+    {
+      "name": "main",
+      "size": 1,
+      "phase": "warm",
+      "n": 10,
+      "round": 1,
+      "ms": 1084.7919519999996,
+      "imagesPerSecond": 9.218357475424932,
+      "maxLagMs": 1085.3784619999933,
+      "eventLoopP99Ms": 1086.324735,
+      "sampledPeakRssMiB": 355.01171875,
+      "rssStartMiB": 347.76171875
+    },
+    {
+      "name": "main",
+      "size": 1,
+      "phase": "warm",
+      "n": 10,
+      "round": 2,
+      "ms": 2186.561388999995,
+      "imagesPerSecond": 4.57339091886801,
+      "maxLagMs": 2184.8837020000065,
+      "eventLoopP99Ms": 2191.523839,
+      "sampledPeakRssMiB": 355.03515625,
+      "rssStartMiB": 355.01171875
+    }
+  ],
+  "failures": []
+}

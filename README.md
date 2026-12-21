@@ -36,6 +36,12 @@ If you want to extend jimp or omit types or functions, create a custom Jimp with
 - Add file-types or switch encoder/decoders
 - Add or remove plugins (image manipulation methods)
 
+## ThreadlyJS worker experiment
+
+This fork contains an opt-in Node.js ESM adapter for Jimp using ThreadlyJS,
+with regression tests and benchmarks against main-thread Jimp, the official
+Jimp worker package and Piscina. See [the experiment](integrations/threadly/README.md).
+
 ## Contributing
 
 Please read the [CONTRIBUTING documentation](CONTRIBUTING.md).
