@@ -1,0 +1,95 @@
+name: ThreadlyJS release benchmark
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/threadly-bench.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jimp-threadly-benchmark
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: integrations/threadly
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install published ThreadlyJS 0.1.1 and lock dependencies
+        run: |
+          cp package-lock.json "$RUNNER_TEMP/original-lock.json"
+          npm install --package-lock-only --ignore-scripts --save-exact @threadlyjs/core@0.1.1
+          npm ci --ignore-scripts
+          npm ls @threadlyjs/core @threadlyjs/scheduler @threadlyjs/runtime @threadlyjs/memory jimp @jimp/worker piscina
+      - name: Install published 0.1.0 baseline separately
+        run: |
+          baseline="$RUNNER_TEMP/threadly-baseline"
+          mkdir -p "$baseline/packages"
+          npm install --prefix "$baseline" --ignore-scripts --save-exact @threadlyjs/core@0.1.0
+          ln -s "$baseline/node_modules/@threadlyjs/core" "$baseline/packages/core"
+          echo "THREADLY_BASELINE_ROOT=$baseline" >> "$GITHUB_ENV"
+          npm ls --prefix "$baseline" @threadlyjs/core @threadlyjs/scheduler @threadlyjs/runtime @threadlyjs/memory
+      - name: Validate Jimp integration
+        run: npm test
+      - name: Rotated benchmark, ten images, five rounds
+        run: BACKENDS=main,nativeJimp,piscina,baseline,published ROUNDS=5 BATCH=10 RESULTS=release-0.1.1-10.json node profile.mjs
+      - name: Rotated benchmark, one hundred images, three rounds
+        run: BACKENDS=main,nativeJimp,piscina,baseline,published ROUNDS=3 BATCH=100 PROBE_ROUNDS=0 RESULTS=release-0.1.1-100.json node profile.mjs
+      - name: Threadly pool scaling, ten images
+        run: |
+          for size in 1 2 4 8; do
+            BACKENDS=baseline,published WORKERS="$size" ROUNDS=3 BATCH=10 PROBE_ROUNDS=0 RESULTS="release-0.1.1-workers-$size.json" node profile.mjs
+          done
+      - name: Verify all observations and export results
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const scenarios = [
+            ['release-0.1.1-10.json', ['main','nativeJimp','piscina','baseline','published'], 5, 10, 4],
+            ['release-0.1.1-100.json', ['main','nativeJimp','piscina','baseline','published'], 3, 100, 4],
+            ...[1,2,4,8].map(size => [`release-0.1.1-workers-${size}.json`, ['baseline','published'], 3, 10, size])
+          ];
+          const reports = {};
+          for (const [file, names, rounds, n, size] of scenarios) {
+            const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+            assert.equal(data.n, n); assert.equal(data.size, size); assert.equal(data.rounds, rounds);
+            assert.equal(data.reference, '36a698e796289dcbe90bf3ea26624a39f53f44751ea8764469356abfe2dfc214');
+            for (const name of names) {
+              const failures = data.failures.filter(f => f.name === name);
+              const rows = data.observations.filter(r => r.name === name);
+              if (!failures.length) assert.equal(rows.length, rounds, name + ': missing observations');
+              else console.error('Recorded startup failure', file, JSON.stringify(failures));
+            }
+            reports[file] = data;
+          }
+          const old = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + '/original-lock.json','utf8'));
+          const lock = JSON.parse(fs.readFileSync('package-lock.json','utf8'));
+          const changes = {};
+          for (const key of new Set([...Object.keys(old.packages), ...Object.keys(lock.packages)])) {
+            if (JSON.stringify(old.packages[key]) !== JSON.stringify(lock.packages[key])) changes[key] = lock.packages[key] ?? null;
+          }
+          for (const [name, data] of Object.entries(reports)) console.log('BENCH_JSON ' + name + ' ' + JSON.stringify(data));
+          console.log('BENCH_LOCK_CHANGES ' + JSON.stringify(changes));
+          console.log('BENCH_PACKAGE ' + JSON.stringify(JSON.parse(fs.readFileSync('package.json','utf8'))));
+          JS
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: threadly-0.1.1-results
+          path: |
+            integrations/threadly/release-0.1.1-*.json
+            integrations/threadly/package.json
+            integrations/threadly/package-lock.json
