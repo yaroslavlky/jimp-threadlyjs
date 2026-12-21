@@ -1,4 +1,6 @@
-# Benchmark results
+# Benchmark results (historical ThreadlyJS 0.1.0)
+
+For the current published version see [0.1.1 results](RELEASE-0.1.1-RESULTS.md). These original measurements are retained unchanged.
 
 ## Initial run
 
