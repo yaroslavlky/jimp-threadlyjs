@@ -1,0 +1,825 @@
+{
+  "workflowRun": "https://github.com/yaroslavlky/jimp-threadlyjs/actions/runs/50850113798",
+  "revision": "9339a415429ad62794ff869eb31ff8924834549c",
+  "versions": {
+    "jimp": "2.3.0",
+    "nativeWorker": "2.3.0",
+    "piscina": "5.4.0",
+    "baseline": "0.1.0",
+    "published": "0.1.1"
+  },
+  "notes": "Raw successful profile.mjs observations, with labels baseline (published 0.1.0) and published (0.1.1).",
+  "scenarios": {
+    "release-0.1.1-10.json": {
+      "environment": {
+        "node": "v24.24.0",
+        "cpu": "AMD EPYC 9V74 80-Core Processor",
+        "logicalAvailable": 4
+      },
+      "n": 10,
+      "size": 4,
+      "rounds": 5,
+      "reference": "36a698e796289dcbe90bf3ea26624a39f53f44751ea8764469356abfe2dfc214",
+      "inputBytes": 11269,
+      "observations": [
+        {
+          "name": "main",
+          "round": 0,
+          "ms": 311.7871909999999,
+          "lagMs": 311.92807200000016,
+          "peakRssMiB": 1159.2578125,
+          "workerWallMs": null,
+          "workerCpuMs": null
+        },
+        {
+          "name": "nativeJimp",
+          "round": 0,
+          "ms": 205.08932900000036,
+          "lagMs": 4.672872999999527,
+          "peakRssMiB": 1184.23046875,
+          "workerWallMs": null,
+          "workerCpuMs": null
+        },
+        {
+          "name": "piscina",
+          "round": 0,
+          "ms": 221.8979330000002,
+          "lagMs": 2.4710919999997714,
+          "peakRssMiB": 1226.2421875,
+          "workerWallMs": 760.7930720000004,
+          "workerCpuMs": 534.793
+        },
+        {
+          "name": "baseline",
+          "round": 0,
+          "ms": 250.60839399999986,
+          "lagMs": 2.913731999999982,
+          "peakRssMiB": 1262.98046875,
+          "workerWallMs": 925.3650299999999,
+          "workerCpuMs": 543.645
+        },
+        {
+          "name": "published",
+          "round": 0,
+          "ms": 222.8843340000003,
+          "lagMs": 3.273156999999628,
+          "peakRssMiB": 1289.16796875,
+          "workerWallMs": 806.6545050000004,
+          "workerCpuMs": 543.4770000000001
+        },
+        {
+          "name": "nativeJimp",
+          "round": 1,
+          "ms": 223.8828970000004,
+          "lagMs": 2.905388999999559,
+          "peakRssMiB": 1288.921875,
+          "workerWallMs": null,
+          "workerCpuMs": null
+        },
+        {
+          "name": "piscina",
+          "round": 1,
+          "ms": 200.47804199999973,
+          "lagMs": 2.901643000000149,
+          "peakRssMiB": 1302.765625,
+          "workerWallMs": 723.6467380000004,
+          "workerCpuMs": 476.777
+        },
+        {
+          "name": "baseline",
+          "round": 1,
+          "ms": 257.71040600000015,
+          "lagMs": 2.561416999999892,
+          "peakRssMiB": 1314.5546875,
+          "workerWallMs": 903.8318839999993,
+          "workerCpuMs": 519.4
+        },
+        {
+          "name": "published",
+          "round": 1,
+          "ms": 193.08148700000038,
+          "lagMs": 2.9808509999993476,
+          "peakRssMiB": 1349.0234375,
+          "workerWallMs": 677.9021530000018,
+          "workerCpuMs": 489.035
+        },
+        {
+          "name": "main",
+          "round": 1,
+          "ms": 275.2466089999998,
+          "lagMs": 275.38112,
+          "peakRssMiB": 1344.07421875,
+          "workerWallMs": null,
+          "workerCpuMs": null
+        },
+        {
+          "name": "piscina",
+          "round": 2,
+          "ms": 183.94034099999953,
+          "lagMs": 2.6791709999997693,
+          "peakRssMiB": 1344.94921875,
+          "workerWallMs": 667.4229289999994,
+          "workerCpuMs": 474.891
+        },
+        {
+          "name": "baseline",
+          "round": 2,
+          "ms": 162.90322799999922,
+          "lagMs": 3.4806549999993877,
+          "peakRssMiB": 1385.39453125,
+          "workerWallMs": 581.6458380000022,
+          "workerCpuMs": 443.87300000000005
+        },
+        {
+          "name": "published",
+          "round": 2,
+          "ms": 182.44630899999993,
+          "lagMs": 4.129830999999285,
+          "peakRssMiB": 1394.23046875,
+          "workerWallMs": 644.5258459999995,
+          "workerCpuMs": 435.24399999999997
+        },
+        {
+          "name": "main",
+          "round": 2,
+          "ms": 262.3112719999999,
+          "lagMs": 261.72875699999986,
+          "peakRssMiB": 1385.53125,
+          "workerWallMs": null,
+          "workerCpuMs": null
+        },
+        {
+          "name": "nativeJimp",
+          "round": 2,
+          "ms": 187.1046150000002,
+          "lagMs": 2.719952000000376,
+          "peakRssMiB": 1399.9296875,
+          "workerWallMs": null,
+          "workerCpuMs": null
+        },
+        {
+          "name": "baseline",
+          "round": 3,
+          "ms": 147.84747400000015,
+          "lagMs": 2.740403000000697,
+          "peakRssMiB": 1402.25,
+          "workerWallMs": 542.7134359999982,
+          "workerCpuMs": 436.202
+        },
+        {
+          "name": "published",
+          "round": 3,
+          "ms": 156.95642100000077,
+          "lagMs": 1.8323600000003353,
+          "peakRssMiB": 1414.09765625,
+          "workerWallMs": 560.2480840000017,
+          "workerCpuMs": 436.522
+        },
+        {
+          "name": "main",
+          "round": 3,
+          "ms": 275.62894099999994,
+          "lagMs": 275.7559710000005,
+          "peakRssMiB": 1411.24609375,
+          "workerWallMs": null,
+          "workerCpuMs": null
+        },
+        {
+          "name": "nativeJimp",
+          "round": 3,
+          "ms": 213.2144470000003,
+          "lagMs": 7.987500999999611,
+          "peakRssMiB": 1446.12109375,
+          "workerWallMs": null,
+          "workerCpuMs": null
+        },
+        {
+          "name": "piscina",
+          "round": 3,
+          "ms": 161.24724799999967,
+          "lagMs": 1.6632380000010016,
+          "peakRssMiB": 1430.68359375,
+          "workerWallMs": 587.0157799999961,
+          "workerCpuMs": 442.34800000000007
+        },
+        {
+          "name": "published",
+          "round": 4,
+          "ms": 138.78145700000096,
+          "lagMs": 2.97968899999978,
+          "peakRssMiB": 1432.4453125,
+          "workerWallMs": 533.4376909999992,
+          "workerCpuMs": 429.55000000000007
+        },
+        {
+          "name": "main",
+          "round": 4,
+          "ms": 259.6615009999987,
+          "lagMs": 259.78110899999956,
+          "peakRssMiB": 1436.4609375,
+          "workerWallMs": null,
+          "workerCpuMs": null
+        },
+        {
+          "name": "nativeJimp",
+          "round": 4,
+          "ms": 130.6096209999996,
+          "lagMs": 3.0124980000000505,
+          "peakRssMiB": 1463.0859375,
+          "workerWallMs": null,
+          "workerCpuMs": null
+        },
+        {
+          "name": "piscina",
+          "round": 4,
+          "ms": 115.5811819999999,
+          "lagMs": 2.4742970000006608,
+          "peakRssMiB": 1483.52734375,
+          "workerWallMs": 409.2992310000027,
+          "workerCpuMs": 402.833
+        },
+        {
+          "name": "baseline",
+          "round": 4,
+          "ms": 116.1682839999994,
+          "lagMs": 1.947903000000224,
+          "peakRssMiB": 1508.90234375,
+          "workerWallMs": 411.75855299999967,
+          "workerCpuMs": 403.838
+        }
+      ],
+      "startup": [
+        {
+          "name": "main",
+          "ms": 47.11415100000005
+        },
+        {
+          "name": "nativeJimp",
+          "ms": 565.4476520000001
+        },
+        {
+          "name": "piscina",
+          "ms": 563.833813
+        },
+        {
+          "name": "baseline",
+          "ms": 545.193714
+        },
+        {
+          "name": "published",
+          "ms": 554.4809519999999
+        }
+      ],
+      "probe": [
+        {
+          "name": "piscina",
+          "round": 0,
+          "count": 200,
+          "ms": 8.111776999998256
+        },
+        {
+          "name": "baseline",
+          "round": 0,
+          "count": 200,
+          "ms": 7.906040000001667
+        },
+        {
+          "name": "published",
+          "round": 0,
+          "count": 200,
+          "ms": 7.785180000000764
+        },
+        {
+          "name": "published",
+          "round": 1,
+          "count": 200,
+          "ms": 7.985247999999046
+        },
+        {
+          "name": "baseline",
+          "round": 1,
+          "count": 200,
+          "ms": 18.420497000000978
+        },
+        {
+          "name": "piscina",
+          "round": 1,
+          "count": 200,
+          "ms": 7.257003000000623
+        },
+        {
+          "name": "piscina",
+          "round": 2,
+          "count": 200,
+          "ms": 6.4513630000001285
+        },
+        {
+          "name": "baseline",
+          "round": 2,
+          "count": 200,
+          "ms": 7.62854200000038
+        },
+        {
+          "name": "published",
+          "round": 2,
+          "count": 200,
+          "ms": 7.441552000000229
+        }
+      ],
+      "failures": []
+    },
+    "release-0.1.1-100.json": {
+      "environment": {
+        "node": "v24.24.0",
+        "cpu": "AMD EPYC 9V74 80-Core Processor",
+        "logicalAvailable": 4
+      },
+      "n": 100,
+      "size": 4,
+      "rounds": 3,
+      "reference": "36a698e796289dcbe90bf3ea26624a39f53f44751ea8764469356abfe2dfc214",
+      "inputBytes": 11269,
+      "observations": [
+        {
+          "name": "main",
+          "round": 0,
+          "ms": 2587.2027890000004,
+          "lagMs": 2586.376409,
+          "peakRssMiB": 1222.06640625,
+          "workerWallMs": null,
+          "workerCpuMs": null
+        },
+        {
+          "name": "nativeJimp",
+          "round": 0,
+          "ms": 1362.463374,
+          "lagMs": 2.9312279999994644,
+          "peakRssMiB": 1350.33984375,
+          "workerWallMs": null,
+          "workerCpuMs": null
+        },
+        {
+          "name": "piscina",
+          "round": 0,
+          "ms": 1342.2171610000005,
+          "lagMs": 5.4407869999995455,
+          "peakRssMiB": 1446.22265625,
+          "workerWallMs": 5253.1281810000055,
+          "workerCpuMs": 4534.324999999998
+        },
+        {
+          "name": "baseline",
+          "round": 0,
+          "ms": 1362.1119660000004,
+          "lagMs": 5.521236000000499,
+          "peakRssMiB": 1574.7109375,
+          "workerWallMs": 5317.053893000004,
+          "workerCpuMs": 4521.636000000001
+        },
+        {
+          "name": "published",
+          "round": 0,
+          "ms": 1413.4028390000003,
+          "lagMs": 4.63724000000002,
+          "peakRssMiB": 1698.8359375,
+          "workerWallMs": 5472.820029000008,
+          "workerCpuMs": 4588.7080000000005
+        },
+        {
+          "name": "nativeJimp",
+          "round": 1,
+          "ms": 1203.4073819999994,
+          "lagMs": 3.9506969999983994,
+          "peakRssMiB": 1820.98828125,
+          "workerWallMs": null,
+          "workerCpuMs": null
+        },
+        {
+          "name": "piscina",
+          "round": 1,
+          "ms": 1208.4824479999988,
+          "lagMs": 3.8321500000001834,
+          "peakRssMiB": 1821.19921875,
+          "workerWallMs": 4708.934085999999,
+          "workerCpuMs": 4269.618999999999
+        },
+        {
+          "name": "baseline",
+          "round": 1,
+          "ms": 1212.5214049999995,
+          "lagMs": 3.9073129999997036,
+          "peakRssMiB": 1912.00390625,
+          "workerWallMs": 4727.408973000009,
+          "workerCpuMs": 4298.173999999999
+        },
+        {
+          "name": "published",
+          "round": 1,
+          "ms": 1233.635467,
+          "lagMs": 26.80809600000066,
+          "peakRssMiB": 1946.43359375,
+          "workerWallMs": 4814.625658999994,
+          "workerCpuMs": 4312.984000000002
+        },
+        {
+          "name": "main",
+          "round": 1,
+          "ms": 2586.713702000001,
+          "lagMs": 2586.831256999998,
+          "peakRssMiB": 1894.4140625,
+          "workerWallMs": null,
+          "workerCpuMs": null
+        },
+        {
+          "name": "piscina",
+          "round": 2,
+          "ms": 1201.4822270000004,
+          "lagMs": 3.2226129999980913,
+          "peakRssMiB": 1973.99609375,
+          "workerWallMs": 4681.171892999988,
+          "workerCpuMs": 4269.372000000001
+        },
+        {
+          "name": "baseline",
+          "round": 2,
+          "ms": 1221.1391779999976,
+          "lagMs": 4.46737800000119,
+          "peakRssMiB": 1926.30078125,
+          "workerWallMs": 4764.761135999994,
+          "workerCpuMs": 4358.838999999999
+        },
+        {
+          "name": "published",
+          "round": 2,
+          "ms": 1190.6481469999999,
+          "lagMs": 3.999403000001621,
+          "peakRssMiB": 2013.98046875,
+          "workerWallMs": 4620.888722000003,
+          "workerCpuMs": 4286.535999999999
+        },
+        {
+          "name": "main",
+          "round": 2,
+          "ms": 2542.8827450000026,
+          "lagMs": 2537.9758440000005,
+          "peakRssMiB": 1943.77734375,
+          "workerWallMs": null,
+          "workerCpuMs": null
+        },
+        {
+          "name": "nativeJimp",
+          "round": 2,
+          "ms": 1401.9817409999996,
+          "lagMs": 6.159770000002027,
+          "peakRssMiB": 1973.203125,
+          "workerWallMs": null,
+          "workerCpuMs": null
+        }
+      ],
+      "startup": [
+        {
+          "name": "main",
+          "ms": 47.74157600000001
+        },
+        {
+          "name": "nativeJimp",
+          "ms": 611.0349329999999
+        },
+        {
+          "name": "piscina",
+          "ms": 551.3539880000001
+        },
+        {
+          "name": "baseline",
+          "ms": 580.659729
+        },
+        {
+          "name": "published",
+          "ms": 573.166174
+        }
+      ],
+      "probe": [],
+      "failures": []
+    },
+    "release-0.1.1-workers-1.json": {
+      "environment": {
+        "node": "v24.24.0",
+        "cpu": "AMD EPYC 9V74 80-Core Processor",
+        "logicalAvailable": 4
+      },
+      "n": 10,
+      "size": 1,
+      "rounds": 3,
+      "reference": "36a698e796289dcbe90bf3ea26624a39f53f44751ea8764469356abfe2dfc214",
+      "inputBytes": 11269,
+      "observations": [
+        {
+          "name": "baseline",
+          "round": 0,
+          "ms": 266.960237,
+          "lagMs": 0.8294120000000476,
+          "peakRssMiB": 268.4296875,
+          "workerWallMs": 263.91995399999973,
+          "workerCpuMs": 259.114
+        },
+        {
+          "name": "published",
+          "round": 0,
+          "ms": 269.6756540000001,
+          "lagMs": 0.7787049999999454,
+          "peakRssMiB": 272.86328125,
+          "workerWallMs": 266.5994300000002,
+          "workerCpuMs": 261.46099999999996
+        },
+        {
+          "name": "published",
+          "round": 1,
+          "ms": 259.94998399999986,
+          "lagMs": 0.7180419999999685,
+          "peakRssMiB": 281.79296875,
+          "workerWallMs": 257.73107200000004,
+          "workerCpuMs": 249.57899999999998
+        },
+        {
+          "name": "baseline",
+          "round": 1,
+          "ms": 258.2382739999998,
+          "lagMs": 0.8638249999999061,
+          "peakRssMiB": 294.06640625,
+          "workerWallMs": 255.92677899999944,
+          "workerCpuMs": 250.973
+        },
+        {
+          "name": "published",
+          "round": 2,
+          "ms": 254.46129400000018,
+          "lagMs": 0.7449500000002445,
+          "peakRssMiB": 299.97265625,
+          "workerWallMs": 252.41810299999997,
+          "workerCpuMs": 248.00500000000005
+        },
+        {
+          "name": "baseline",
+          "round": 2,
+          "ms": 261.219556,
+          "lagMs": 0.8565680000001521,
+          "peakRssMiB": 310.14453125,
+          "workerWallMs": 259.09342199999855,
+          "workerCpuMs": 254.6
+        }
+      ],
+      "startup": [
+        {
+          "name": "baseline",
+          "ms": 257.467416
+        },
+        {
+          "name": "published",
+          "ms": 264.09691799999996
+        }
+      ],
+      "probe": [],
+      "failures": []
+    },
+    "release-0.1.1-workers-2.json": {
+      "environment": {
+        "node": "v24.24.0",
+        "cpu": "AMD EPYC 9V74 80-Core Processor",
+        "logicalAvailable": 4
+      },
+      "n": 10,
+      "size": 2,
+      "rounds": 3,
+      "reference": "36a698e796289dcbe90bf3ea26624a39f53f44751ea8764469356abfe2dfc214",
+      "inputBytes": 11269,
+      "observations": [
+        {
+          "name": "baseline",
+          "round": 0,
+          "ms": 178.07796399999984,
+          "lagMs": 1.6390759999999318,
+          "peakRssMiB": 401.578125,
+          "workerWallMs": 350.5134770000002,
+          "workerCpuMs": 345.59499999999997
+        },
+        {
+          "name": "published",
+          "round": 0,
+          "ms": 186.00606199999993,
+          "lagMs": 3.4761590000000524,
+          "peakRssMiB": 420.51171875,
+          "workerWallMs": 351.0431850000002,
+          "workerCpuMs": 346.37199999999996
+        },
+        {
+          "name": "published",
+          "round": 1,
+          "ms": 132.41947600000003,
+          "lagMs": 0.6535829999997986,
+          "peakRssMiB": 425.640625,
+          "workerWallMs": 259.5757399999993,
+          "workerCpuMs": 254.78599999999997
+        },
+        {
+          "name": "baseline",
+          "round": 1,
+          "ms": 137.8181219999999,
+          "lagMs": 1.632441000000199,
+          "peakRssMiB": 433.45703125,
+          "workerWallMs": 267.46020999999973,
+          "workerCpuMs": 262.2
+        },
+        {
+          "name": "published",
+          "round": 2,
+          "ms": 128.86770699999988,
+          "lagMs": 0.6347759999998743,
+          "peakRssMiB": 452.09765625,
+          "workerWallMs": 253.98304300000018,
+          "workerCpuMs": 248.32899999999995
+        },
+        {
+          "name": "baseline",
+          "round": 2,
+          "ms": 129.14310000000023,
+          "lagMs": 0.8372580000000198,
+          "peakRssMiB": 453.71875,
+          "workerWallMs": 255.11124199999995,
+          "workerCpuMs": 249.11
+        }
+      ],
+      "startup": [
+        {
+          "name": "baseline",
+          "ms": 321.30515899999995
+        },
+        {
+          "name": "published",
+          "ms": 325.7988429999999
+        }
+      ],
+      "probe": [],
+      "failures": []
+    },
+    "release-0.1.1-workers-4.json": {
+      "environment": {
+        "node": "v24.24.0",
+        "cpu": "AMD EPYC 9V74 80-Core Processor",
+        "logicalAvailable": 4
+      },
+      "n": 10,
+      "size": 4,
+      "rounds": 3,
+      "reference": "36a698e796289dcbe90bf3ea26624a39f53f44751ea8764469356abfe2dfc214",
+      "inputBytes": 11269,
+      "observations": [
+        {
+          "name": "baseline",
+          "round": 0,
+          "ms": 217.77551300000005,
+          "lagMs": 1.634123000000045,
+          "peakRssMiB": 657.5,
+          "workerWallMs": 734.497707,
+          "workerCpuMs": 545.4739999999999
+        },
+        {
+          "name": "published",
+          "round": 0,
+          "ms": 203.51833399999987,
+          "lagMs": 2.087271999999757,
+          "peakRssMiB": 700.01171875,
+          "workerWallMs": 710.5372919999995,
+          "workerCpuMs": 531.2289999999999
+        },
+        {
+          "name": "published",
+          "round": 1,
+          "ms": 171.56911999999966,
+          "lagMs": 2.8126900000002024,
+          "peakRssMiB": 723.875,
+          "workerWallMs": 605.470491999999,
+          "workerCpuMs": 479.288
+        },
+        {
+          "name": "baseline",
+          "round": 1,
+          "ms": 157.34792400000015,
+          "lagMs": 3.6621130000003177,
+          "peakRssMiB": 753.96875,
+          "workerWallMs": 574.3947320000002,
+          "workerCpuMs": 458.296
+        },
+        {
+          "name": "published",
+          "round": 2,
+          "ms": 144.41891099999975,
+          "lagMs": 1.9259510000001683,
+          "peakRssMiB": 745.08984375,
+          "workerWallMs": 515.5986809999999,
+          "workerCpuMs": 460.39599999999996
+        },
+        {
+          "name": "baseline",
+          "round": 2,
+          "ms": 135.29338300000018,
+          "lagMs": 1.9838120000003983,
+          "peakRssMiB": 750.28125,
+          "workerWallMs": 477.8667859999996,
+          "workerCpuMs": 429.097
+        }
+      ],
+      "startup": [
+        {
+          "name": "baseline",
+          "ms": 568.116035
+        },
+        {
+          "name": "published",
+          "ms": 641.31142
+        }
+      ],
+      "probe": [],
+      "failures": []
+    },
+    "release-0.1.1-workers-8.json": {
+      "environment": {
+        "node": "v24.24.0",
+        "cpu": "AMD EPYC 9V74 80-Core Processor",
+        "logicalAvailable": 4
+      },
+      "n": 10,
+      "size": 8,
+      "rounds": 3,
+      "reference": "36a698e796289dcbe90bf3ea26624a39f53f44751ea8764469356abfe2dfc214",
+      "inputBytes": 11269,
+      "observations": [
+        {
+          "name": "baseline",
+          "round": 0,
+          "ms": 190.94287500000019,
+          "lagMs": 3.475887999999941,
+          "peakRssMiB": 1189.56640625,
+          "workerWallMs": 1169.8352050000003,
+          "workerCpuMs": 475.996
+        },
+        {
+          "name": "published",
+          "round": 0,
+          "ms": 210.61914600000046,
+          "lagMs": 3.966124000000036,
+          "peakRssMiB": 1229.9921875,
+          "workerWallMs": 1388.5547259999998,
+          "workerCpuMs": 509.65099999999995
+        },
+        {
+          "name": "published",
+          "round": 1,
+          "ms": 217.6583300000002,
+          "lagMs": 4.726351999999679,
+          "peakRssMiB": 1262.76953125,
+          "workerWallMs": 1493.4387490000008,
+          "workerCpuMs": 579.76
+        },
+        {
+          "name": "baseline",
+          "round": 1,
+          "ms": 206.9216120000001,
+          "lagMs": 4.785851999999977,
+          "peakRssMiB": 1305.52734375,
+          "workerWallMs": 1352.5218059999997,
+          "workerCpuMs": 563.487
+        },
+        {
+          "name": "published",
+          "round": 2,
+          "ms": 180.94191000000046,
+          "lagMs": 5.2878639999998995,
+          "peakRssMiB": 1335.19921875,
+          "workerWallMs": 1262.8239680000006,
+          "workerCpuMs": 507.02900000000005
+        },
+        {
+          "name": "baseline",
+          "round": 2,
+          "ms": 198.0819790000005,
+          "lagMs": 1.1663559999997233,
+          "peakRssMiB": 1349.5859375,
+          "workerWallMs": 1309.0042320000011,
+          "workerCpuMs": 529.4290000000001
+        }
+      ],
+      "startup": [
+        {
+          "name": "baseline",
+          "ms": 1271.539391
+        },
+        {
+          "name": "published",
+          "ms": 1197.075666
+        }
+      ],
+      "probe": [],
+      "failures": []
+    }
+  }
+}
