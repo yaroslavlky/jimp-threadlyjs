@@ -5,7 +5,7 @@ inside a bounded ThreadlyJS worker pool. Jimp algorithms are not rewritten.
 The existing synchronous Jimp API and native `@jimp/worker` remain unchanged.
 
 This is an experimental integration in a fork, not a released Jimp package.
-It deliberately uses published Jimp 2.3.0 and ThreadlyJS 0.1.0, with pinned
+It deliberately uses published Jimp 2.3.0 and ThreadlyJS 0.1.1, with pinned
 dependencies and an independent npm lockfile, so the benchmark does not need
 a full monorepo build. The fork base is Jimp commit
 `6c242d381fc45ee20e8730d0ca5b76af011240d8`.
@@ -22,7 +22,7 @@ npm run bench
 ```
 
 Node.js 24 recommended. The benchmark writes raw per-run results to
-`results.json`. Environment variables `ROUNDS`, `BATCHES` and `WORKERS`
+`results-0.1.1.json`. Environment variables `ROUNDS`, `BATCHES` and `WORKERS`
 control warm repetitions, batch sizes and ThreadlyJS pool-size sweep.
 100-image batches have one repetition by design.
 
@@ -80,21 +80,27 @@ true peak; comparisons may be affected by allocation history because the
 variants share a process. Main-thread work can suppress intermediate samples.
 The benchmark does not claim statistical significance or browser performance.
 
-## Observed results
+## Latest measured release: 0.1.1
 
-See [RESULTS.md](RESULTS.md), raw [initial run](results.json) and
-[reverse-order control](results-reverse.json). To repeat the control and
-regenerate the report:
+See [the published-release benchmark report](RELEASE-0.1.1-RESULTS.md) and
+[raw results](release-0.1.1-results.json). The comparison runs both published
+versions on the same runner, using the same Jimp pipeline. It passed all
+integration tests and every output matched direct Jimp.
 
-```sh
-ORDER=reverse BATCHES=10 WORKERS=4 ROUNDS=3 RESULTS=results-reverse.json npm run bench
-node summarize.mjs
-```
+| Backend | 10 images (ms) | 100 images (ms) |
+| --- | ---: | ---: |
+| Direct Jimp | 275.2 | 2586.7 |
+| Official @jimp/worker | 205.1 | 1362.5 |
+| Piscina 5.4.0 | 183.9 | 1208.5 |
+| ThreadlyJS 0.1.0 | 162.9 | 1221.1 |
+| ThreadlyJS 0.1.1 | 182.4 | 1233.6 |
 
-All completed image results were byte-identical to direct Jimp. ThreadlyJS
-did not win on wall time in this environment; the eight-worker attempt
-encountered a startup timeout. Do not treat this shared-VM experiment as
-a definitive performance ranking.
+Five and three measured rounds respectively, four workers per pool. Both
+ThreadlyJS releases completed the eight-worker sweep. Results are specific
+to the four-CPU hosted runner and do not establish a general speed ranking.
+
+The [historical 0.1.0 results](RESULTS.md) and their raw observations are
+preserved separately.
 
 ## Follow-up optimization and profiling
 
